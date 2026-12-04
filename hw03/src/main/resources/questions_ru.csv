@@ -1,0 +1,6 @@
+# Добавить сюда свои вопросы. Эта строка пропускается при чтении CSV.
+Какой метод сравнивает содержимое двух строк в Java?;equals()%true|оператор ==%false|compareReferences()%false
+Какая коллекция не допускает повторяющихся элементов?;ArrayList%false|HashSet%true|LinkedList%false
+Какое ключевое слово используется для наследования класса в Java?;implements%false|extends%true|inherits%false
+Какая конструкция автоматически закрывает ресурсы, реализующие AutoCloseable?;try-with-resources%true|try-catch без finally%false|synchronized%false
+Какое из этих исключений нужно перехватить или объявить в секции throws метода?;IOException%true|NullPointerException%false|IllegalArgumentException%false

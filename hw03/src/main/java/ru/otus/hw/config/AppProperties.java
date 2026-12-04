@@ -25,6 +25,15 @@ public class AppProperties implements TestConfig, TestFileNameProvider, LocaleCo
 
     @Override
     public String getTestFileName() {
-        return fileNameByLocaleTag.get(locale.toLanguageTag());
+        String localeTag = locale.toLanguageTag();
+        String fileName = fileNameByLocaleTag.get(localeTag);
+
+        if (fileName == null) {
+            throw new IllegalArgumentException(
+                    "No question file configured for locale " + localeTag
+            );
+        }
+
+        return fileName;
     }
 }

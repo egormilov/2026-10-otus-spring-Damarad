@@ -4,5 +4,6 @@
 *.class
 *.mvn
 
+spring-shell.log
 
 target/

@@ -77,4 +77,49 @@ public class TestServiceImplTest {
         assertEquals(0, result.getRightAnswersCount());
         assertEquals(1, result.getAnsweredQuestions().size());
     }
+
+    @Test
+    public void accumulatesResultsAcrossMultipleQuestions() {
+        var student = new Student("Kirill", "Skvorcov");
+
+        var questions = createQuestions();
+
+        when(questionDao.findAll())
+                .thenReturn(questions);
+
+        when(ioService.readIntForRangeWithPromptLocalized(
+                eq(1), eq(2), anyString(), anyString()
+        )).thenReturn(2, 1, 2);
+
+        var result = service.executeTestFor(student);
+
+        assertEquals(2, result.getRightAnswersCount());
+        assertEquals(questions, result.getAnsweredQuestions());
+    }
+
+    private List<Question> createQuestions() {
+        var firstQuestion = new Question(
+                "Which collection does not allow duplicate elements?",
+                List.of(
+                        new Answer("ArrayList", false),
+                        new Answer("HashSet", true)
+                )
+        );
+        var secondQuestion = new Question(
+                "Which keyword does a class use to implement an interface?",
+                List.of(
+                        new Answer("extends", false),
+                        new Answer("implements", true)
+                )
+        );
+        var thirdQuestion = new Question(
+                "Which method compares the contents of two strings in Java?",
+                List.of(
+                        new Answer("==", false),
+                        new Answer("equals()", true)
+                )
+        );
+
+        return List.of(firstQuestion, secondQuestion, thirdQuestion);
+    }
 }

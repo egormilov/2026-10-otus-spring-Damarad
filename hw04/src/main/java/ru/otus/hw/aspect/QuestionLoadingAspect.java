@@ -18,7 +18,7 @@ import java.util.List;
 public class QuestionLoadingAspect {
     private final LocalizedIOService ioService;
 
-    @Pointcut("execution(* ru.otus.hw.dao.CsvQuestionDao.findAll(..))")
+    @Pointcut("execution(* ru.otus.hw.dao.QuestionDao.findAll(..))")
     private void questionLoad() {
     }
 

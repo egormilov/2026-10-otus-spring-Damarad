@@ -54,9 +54,11 @@ public class JpaBookRepository implements BookRepository {
 
     @Override
     public void deleteById(long id) {
-        entityManager.createQuery(DELETE_BOOK_BY_ID_JPQL)
-                .setParameter("id", id)
-                .executeUpdate();
+        var book = entityManager.find(Book.class, 1L);
+
+        if (book != null) {
+            entityManager.remove(book);
+        }
     }
 
     private EntityGraph<?> getEntityGraph() {

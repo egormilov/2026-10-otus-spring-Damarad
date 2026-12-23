@@ -1,6 +1,5 @@
 package ru.otus.hw.repositories;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -16,7 +15,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 
-@DisplayName("Репозиторий на основе Jpa для работы с комментариями")
 @DataJpaTest
 @Import(JpaCommentRepository.class)
 public class JpaCommentRepositoryTest {
@@ -27,7 +25,6 @@ public class JpaCommentRepositoryTest {
     @Autowired
     private CommentRepository commentRepository;
 
-    @DisplayName("получение комментария по id")
     @Test
     void shouldFindCommentById() {
         var actualComment = commentRepository.findById(1L)
@@ -37,7 +34,6 @@ public class JpaCommentRepositoryTest {
         assertThat(actualComment.getText()).isEqualTo("Comment_1");
     }
 
-    @DisplayName("комментарий которого нет")
     @Test
     void shouldReturnEmptyOptionalWhenCommentNotFound() {
         var actualComment = commentRepository.findById(0L);
@@ -45,7 +41,6 @@ public class JpaCommentRepositoryTest {
         assertThat(actualComment).isEmpty();
     }
 
-    @DisplayName("все комментарии конкретной книги")
     @Test
     void shouldFindAllCommentsByBookId() {
         var actualComments = commentRepository.findAllByBookId(1L);
@@ -58,7 +53,6 @@ public class JpaCommentRepositoryTest {
                 );
     }
 
-    @DisplayName("вернуть книгу без комментариев")
     @Test
     void shouldReturnEmptyListWhenBookHasNoComments() {
         var book = Book.builder()
@@ -76,7 +70,6 @@ public class JpaCommentRepositoryTest {
         assertThat(actualComments).isEmpty();
     }
 
-    @DisplayName("cоздание нового комментария")
     @Test
     void shouldSaveNewComment() {
         var newComment = Comment.builder()
@@ -94,7 +87,6 @@ public class JpaCommentRepositoryTest {
         assertThat(actualComment.getId()).isGreaterThan(0L);
     }
 
-    @DisplayName("обновление комментария")
     @Test
     void shouldSaveUpdatedComment() {
         var oldComment = entityManager.find(Comment.class, 1L);
@@ -113,7 +105,6 @@ public class JpaCommentRepositoryTest {
         assertThat(actualComment.getText()).isEqualTo("Comment_999");
     }
 
-    @DisplayName("Удаление комментария")
     @Test
     void shouldDeleteComment() {
         assertThat(entityManager.find(Comment.class, 1L)).isNotNull();

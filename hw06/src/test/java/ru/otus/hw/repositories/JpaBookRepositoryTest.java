@@ -1,6 +1,5 @@
 package ru.otus.hw.repositories;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -15,7 +14,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.tuple;
 
-@DisplayName("Репозиторий на основе Jpa для работы с книгами ")
 @DataJpaTest
 @Import(JpaBookRepository.class)
 class JpaBookRepositoryTest {
@@ -26,7 +24,6 @@ class JpaBookRepositoryTest {
     @Autowired
     private BookRepository bookRepository;
 
-    @DisplayName("должен загружать книгу по id")
     @Test
     void shouldReturnCorrectBookById() {
         var expectedBook = entityManager.find(Book.class, 1L);
@@ -40,7 +37,6 @@ class JpaBookRepositoryTest {
         assertThat(actualBook.getTitle()).isEqualTo(expectedBook.getTitle());
     }
 
-    @DisplayName("должен возвращать пустой Optional для отсутствующей книги")
     @Test
     void shouldReturnEmptyOptionalWhenBookNotFound() {
         var actualBook = bookRepository.findById(0L);
@@ -48,7 +44,6 @@ class JpaBookRepositoryTest {
         assertThat(actualBook).isEmpty();
     }
 
-    @DisplayName("должен загружать список всех книг")
     @Test
     void shouldReturnCorrectBooksList() {
         var actualBooks = bookRepository.findAll();
@@ -62,7 +57,6 @@ class JpaBookRepositoryTest {
                 );
     }
 
-    @DisplayName("должен сохранять новую книгу")
     @Test
     void shouldSaveNewBook() {
         var expectedBook = Book.builder()
@@ -90,7 +84,6 @@ class JpaBookRepositoryTest {
                 .containsExactlyInAnyOrder(1L, 2L);
     }
 
-    @DisplayName("должен сохранять измененную книгу")
     @Test
     void shouldSaveUpdatedBook() {
         var oldBook = entityManager.find(Book.class, 1L);
@@ -118,7 +111,6 @@ class JpaBookRepositoryTest {
                 .containsExactlyInAnyOrder(4L, 5L);
     }
 
-    @DisplayName("должен удалять книгу по id ")
     @Test
     void shouldDeleteBook() {
         assertThat(entityManager.find(Book.class, 1L)).isNotNull();

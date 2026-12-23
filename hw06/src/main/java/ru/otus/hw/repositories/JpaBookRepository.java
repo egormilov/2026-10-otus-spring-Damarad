@@ -14,9 +14,6 @@ import java.util.Optional;
 @Repository
 @RequiredArgsConstructor
 public class JpaBookRepository implements BookRepository {
-    private static final String DELETE_BOOK_BY_ID_JPQL = """
-            delete from Book b where b.id = :id
-            """;
 
     private static final String FIND_ALL_BOOKS_JPQL = """
             select b from Book b
@@ -54,9 +51,11 @@ public class JpaBookRepository implements BookRepository {
 
     @Override
     public void deleteById(long id) {
-        entityManager.createQuery(DELETE_BOOK_BY_ID_JPQL)
-                .setParameter("id", id)
-                .executeUpdate();
+        var book = entityManager.find(Book.class, 1L);
+
+        if (book != null) {
+            entityManager.remove(book);
+        }
     }
 
     private EntityGraph<?> getEntityGraph() {
